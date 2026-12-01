@@ -15,6 +15,10 @@ Run Python scripts inside a C++ application, **with the Python installed on the 
 
 ## Usage
 
+### Python calls C++
+
+**C++**: your application publishes `set_compute_limit`
+
 ```cpp
 #include "pyhost.h"
 
@@ -37,12 +41,16 @@ if (app.initialize() != pyhost::Status::Ok)			// or initialize("C:/path/to/pytho
 app.run("script.py");
 ```
 
+**Python**: `script.py` calls it
+
 ```python
 import app
 app.set_compute_limit(limit=30)
 ```
 
-To call a Python function with parameters, give them by name:
+### C++ calls Python
+
+**C++**: call a function of the script, with its parameters given by name
 
 ```cpp
 const pyhost::Value params = pyhost::Value::object().set("limit", 50).set("reverse", true);
@@ -52,11 +60,15 @@ if (app.call("primes", params, &result))
 		std::cout << prime.as_int() << '\n';
 ```
 
+**Python**: the function, in the script run by `app.run`
+
 ```python
 def primes(limit, reverse=False):
     found = [n for n in range(2, limit + 1) if all(n % d for d in range(2, int(n ** 0.5) + 1))]
     return found[::-1] if reverse else found
 ```
+
+### Methods of `pyhost::Host`
 
 | Method | Role |
 |---|---|
