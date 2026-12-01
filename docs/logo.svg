@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240" role="img" aria-label="A C++ application and a Python script calling each other">
+  <rect width="640" height="240" rx="20" fill="#0f172a"/>
+
+  <!-- the application -->
+  <rect x="40" y="48" width="200" height="144" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+  <line x1="40" y1="80" x2="240" y2="80" stroke="#38bdf8" stroke-width="3"/>
+  <circle cx="60" cy="64" r="5" fill="#38bdf8"/>
+  <circle cx="78" cy="64" r="5" fill="#38bdf8"/>
+  <circle cx="96" cy="64" r="5" fill="#38bdf8"/>
+  <text x="140" y="150" font-family="Consolas, Menlo, monospace" font-size="46" font-weight="bold" text-anchor="middle" fill="#f8fafc">C++</text>
+
+  <!-- the script -->
+  <path d="M414 48 H560 L600 88 V178 Q600 192 586 192 H414 Q400 192 400 178 V62 Q400 48 414 48 Z" fill="#1e293b" stroke="#facc15" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M560 48 V88 H600" fill="none" stroke="#facc15" stroke-width="3" stroke-linejoin="round"/>
+  <text x="500" y="150" font-family="Consolas, Menlo, monospace" font-size="46" font-weight="bold" text-anchor="middle" fill="#f8fafc">.py</text>
+
+  <!-- the calls, in both directions -->
+  <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M262 98 H374 M358 84 L376 98 L358 112" stroke="#38bdf8"/>
+    <path d="M378 146 H266 M282 132 L264 146 L282 160" stroke="#facc15"/>
+  </g>
+</svg>
